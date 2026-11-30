@@ -1,0 +1,11 @@
+project: savantenvs/mqttclient
+target: fuzz-deserialize
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-deserialize/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_deserialize
+    libfuzzer: true
+    timeout: 5

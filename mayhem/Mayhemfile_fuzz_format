@@ -1,0 +1,11 @@
+project: savantenvs/mqttclient
+target: fuzz-format
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-format/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_format
+    libfuzzer: true
+    timeout: 5
